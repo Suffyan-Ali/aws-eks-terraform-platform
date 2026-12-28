@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="744" viewBox="0 0 1160 744" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="diagram-title desc">
+<title id="diagram-title">Follow a request and a scaling decision</title><desc id="desc">An in-cluster client sends a request to the internal load balancer. The HPA sets replicas while Cluster Autoscaler adjusts nodes in response to unschedulable Pods.</desc>
+<defs><marker id="a82baff" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#82baff"/></marker><marker id="a4ae4c1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#4ae4c1"/></marker><marker id="affc777" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc777"/></marker></defs>
+<rect x="0" y="0" width="1160" height="744" rx="14" fill="#0b182b" stroke="none" stroke-width="1.6"/>
+<text x="40" y="46" fill="#4ae4c1" font-size="16" font-weight="700" text-anchor="start" letter-spacing="2">AWS     /     EKS     +     TERRAFORM</text>
+<text x="1120" y="46" fill="#b3c7d9" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1">SUFFYAN ALI     /     02</text>
+<text x="40" y="99" fill="#f2f7fe" font-size="38" font-weight="700" text-anchor="start" letter-spacing="0">Follow a request and a scaling decision</text>
+<text x="40" y="154" fill="#4ae4c1" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1">01    /    REQUEST PATH</text>
+<rect x="40" y="180" width="240" height="90" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.6"/>
+<text x="160" y="222" fill="#4ae4c1" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Client Pod</text>
+<text x="160" y="248" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Private DNS</text>
+<path d="M280 225h40" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<rect x="320" y="180" width="240" height="90" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.6"/>
+<text x="440" y="222" fill="#4ae4c1" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Internal NLB</text>
+<text x="440" y="248" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">TCP 80</text>
+<path d="M560 225h40" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<rect x="600" y="180" width="240" height="90" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.6"/>
+<text x="720" y="222" fill="#4ae4c1" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">NodePort</text>
+<text x="720" y="248" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">TCP 30080</text>
+<path d="M840 225h40" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<rect x="880" y="180" width="240" height="90" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.6"/>
+<text x="1000" y="222" fill="#4ae4c1" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Ready Pod</text>
+<text x="1000" y="248" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">HTTP 8080</text>
+<text x="40" y="310" fill="#b3c7d9" font-size="20" font-weight="500" text-anchor="start" letter-spacing="0">The NLB checks /healthz through the NodePort. The Service can select a ready endpoint on either node.</text>
+<path d="M40 344H1120" stroke="#385369" stroke-width="2.6" stroke-linejoin="round" fill="none" />
+<text x="40" y="392" fill="#82baff" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1">02    /    POD SCALING</text>
+<text x="40" y="574" fill="#ffc777" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1">03    /    NODE SCALING</text>
+<rect x="40" y="417" width="320" height="90" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.6"/>
+<text x="200" y="459" fill="#82baff" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Metrics Server</text>
+<text x="200" y="485" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Reports Pod CPU</text>
+<path d="M360 462h60" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<rect x="420" y="417" width="320" height="90" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.6"/>
+<text x="580" y="459" fill="#82baff" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">HPA</text>
+<text x="580" y="485" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Target 60% of request</text>
+<path d="M740 462h60" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<rect x="800" y="417" width="320" height="90" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.6"/>
+<text x="960" y="459" fill="#82baff" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Deployment</text>
+<text x="960" y="485" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">2–8 replicas</text>
+<rect x="40" y="598" width="320" height="90" rx="14" fill="#142941" stroke="#ffc777" stroke-width="1.6"/>
+<text x="200" y="640" fill="#ffc777" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Pending Pod</text>
+<text x="200" y="666" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Insufficient capacity</text>
+<path d="M360 643h60" stroke="#ffc777" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#affc777)"/>
+<rect x="420" y="598" width="320" height="90" rx="14" fill="#142941" stroke="#ffc777" stroke-width="1.6"/>
+<text x="580" y="640" fill="#ffc777" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Cluster Autoscaler</text>
+<text x="580" y="666" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Simulates placement</text>
+<path d="M740 643h60" stroke="#ffc777" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#affc777)"/>
+<rect x="800" y="598" width="320" height="90" rx="14" fill="#142941" stroke="#ffc777" stroke-width="1.6"/>
+<text x="960" y="640" fill="#ffc777" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">EC2 Auto Scaling</text>
+<text x="960" y="666" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">2–4 workers by default</text>
+</svg>

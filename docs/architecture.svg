@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="796" viewBox="0 0 1160 796" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="diagram-title desc">
+<title id="diagram-title">Two zones, one managed node group</title><desc id="desc">Private workers connect to EKS. Each private subnet routes outbound traffic through its own public NAT gateway by default. Terraform records platform state in S3.</desc>
+<defs><marker id="a82baff" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#82baff"/></marker><marker id="a4ae4c1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#4ae4c1"/></marker><marker id="affc777" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc777"/></marker></defs>
+<rect x="0" y="0" width="1160" height="796" rx="14" fill="#0b182b" stroke="none" stroke-width="1.6"/>
+<text x="40" y="46" fill="#4ae4c1" font-size="16" font-weight="700" text-anchor="start" letter-spacing="2">AWS     /     EKS     +     TERRAFORM</text>
+<text x="1120" y="46" fill="#b3c7d9" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1">SUFFYAN ALI     /     01</text>
+<text x="40" y="99" fill="#f2f7fe" font-size="38" font-weight="700" text-anchor="start" letter-spacing="0">Two zones, one managed node group</text>
+<rect x="40" y="136" width="296" height="90" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.6"/>
+<text x="188" y="178" fill="#82baff" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">S3 backend</text>
+<text x="188" y="204" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Versioned state + lockfile</text>
+<rect x="423" y="136" width="314" height="90" rx="14" fill="#142941" stroke="#f2f7fe" stroke-width="1.6"/>
+<text x="580" y="178" fill="#f2f7fe" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Operator</text>
+<text x="580" y="204" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Terraform · kubectl · Helm</text>
+<rect x="824" y="136" width="296" height="90" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.6"/>
+<text x="972" y="178" fill="#82baff" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">EKS control plane</text>
+<text x="972" y="204" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Managed by AWS</text>
+<path d="M423 181H336" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<path d="M737 181H824" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<rect x="40" y="279" width="1080" height="455" rx="18" fill="#102238" stroke="#385369" stroke-width="1.6"/>
+<text x="66" y="317" fill="#b3c7d9" font-size="18" font-weight="700" text-anchor="start" letter-spacing="0">VPC     /     10.42.0.0/16</text>
+<text x="929" y="262" fill="#82baff" font-size="17" font-weight="600" text-anchor="end" letter-spacing="0">Private API</text>
+<path d="M972 226V330H1020V380" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<rect x="351" y="352" width="458" height="70" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.6"/>
+<text x="580" y="384" fill="#4ae4c1" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0">Internal Network Load Balancer</text>
+<text x="580" y="410" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Private subnets · TCP 80</text>
+<rect x="66" y="458" width="500" height="245" rx="14" fill="#0d1c31" stroke="#354c64" stroke-width="1.6"/>
+<text x="88" y="491" fill="#b3c7d9" font-size="17" font-weight="700" text-anchor="start" letter-spacing="0">ZONE 01</text>
+<text x="544" y="491" fill="#b3c7d9" font-size="16" font-weight="500" text-anchor="end" letter-spacing="0">10.42.16.0/20    ·    PRIVATE</text>
+<rect x="88" y="508" width="456" height="74" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.6"/>
+<text x="316" y="542" fill="#4ae4c1" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0">Managed worker capacity</text>
+<text x="316" y="568" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">AL2023 · Pod IPs from the VPC</text>
+<rect x="88" y="619" width="456" height="65" rx="14" fill="#142941" stroke="#ffc777" stroke-width="1.6"/>
+<text x="316" y="648.5" fill="#ffc777" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">NAT gateway   ·   10.42.0.0/24</text>
+<text x="316" y="674.5" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Public subnet → Internet gateway</text>
+<path d="M316 582V619" stroke="#ffc777" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#affc777)"/>
+<path d="M316 458V508" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" />
+<rect x="594" y="458" width="500" height="245" rx="14" fill="#0d1c31" stroke="#354c64" stroke-width="1.6"/>
+<text x="616" y="491" fill="#b3c7d9" font-size="17" font-weight="700" text-anchor="start" letter-spacing="0">ZONE 02</text>
+<text x="1072" y="491" fill="#b3c7d9" font-size="16" font-weight="500" text-anchor="end" letter-spacing="0">10.42.32.0/20    ·    PRIVATE</text>
+<rect x="616" y="508" width="456" height="74" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.6"/>
+<text x="844" y="542" fill="#4ae4c1" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0">Managed worker capacity</text>
+<text x="844" y="568" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">AL2023 · Pod IPs from the VPC</text>
+<rect x="616" y="619" width="456" height="65" rx="14" fill="#142941" stroke="#ffc777" stroke-width="1.6"/>
+<text x="844" y="648.5" fill="#ffc777" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">NAT gateway   ·   10.42.1.0/24</text>
+<text x="844" y="674.5" fill="#f2f7fe" font-size="18" font-weight="400" text-anchor="middle" letter-spacing="0">Public subnet → Internet gateway</text>
+<path d="M844 582V619" stroke="#ffc777" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#affc777)"/>
+<path d="M844 458V508" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" />
+<path d="M462 422V440H316V458" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" />
+<path d="M698 422V440H844V458" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" />
+<path d="M316 499V508" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<path d="M844 499V508" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<path d="M1020 380V446H1090V498H1054V508" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<text x="40" y="773" fill="#b3c7d9" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Default egress uses one NAT per zone. A shared NAT is optional. Worker placement can vary.</text>
+</svg>
