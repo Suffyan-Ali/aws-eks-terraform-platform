@@ -1,0 +1,6 @@
+apiVersion: v2
+name: eks-probe
+description: Internal HTTP endpoint for EKS routing, readiness and CPU scaling drills
+type: application
+version: 1.0.0
+appVersion: "stable-alpine"
