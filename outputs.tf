@@ -1,0 +1,9 @@
+output "cluster_name" { value = aws_eks_cluster.lab.name }
+output "cluster_arn" { value = aws_eks_cluster.lab.arn }
+output "region" { value = var.region }
+output "operator_role_arn" { value = var.operator_role_arn }
+output "nlb_dns" { value = aws_lb.internal.dns_name }
+output "target_group_arn" { value = aws_lb_target_group.demo.arn }
+output "asg_name" { value = local.asg_name }
+output "vpc_id" { value = aws_vpc.lab.id }
+output "zones" { value = local.zones }

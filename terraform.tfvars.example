@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars. Supply account_id via TF_VAR_account_id as in docs/deploy.md.
+operator_role_arn = "arn:aws:iam::123456789012:role/EksLabOperator"
+# Keep null for an operator on a connected network. For laptop access replace
+# null with your own egress IPv4 address in quotes, for example "203.0.113.7/32".
+operator_cidr = null
+nat_per_zone  = true
+capacity      = { min = 2, desired = 2, max = 4 }
